@@ -30,17 +30,12 @@ uses: actions/checkout@v4
     run: |
       mkdir -p www
       cp block-burst.html www/index.html
-      if [ -f www/manifest.json ]; then
-        cp www/manifest.json www/manifest.json
-      fi
 
   - name: Install Capacitor & sync Android
     run: |
       npm init -y >/dev/null
       npm install @capacitor/core @capacitor/cli @capacitor/android
-      if [ ! -d android ]; then
-        npx cap add android
-      fi
+      npx cap add android
       npx cap sync android
 
   - name: Build Debug APK
